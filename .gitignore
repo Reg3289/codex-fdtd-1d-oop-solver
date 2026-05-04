@@ -1,0 +1,7 @@
+﻿out/
+.vs/
+*.csv
+*.exe
+*.obj
+*.pdb
+*.ilk
