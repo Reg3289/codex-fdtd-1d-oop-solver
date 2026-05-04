@@ -4,7 +4,7 @@
 
 ![Probe Ez response](assets/fdtd_probe_trace.svg)
 
-上图是当前示例运行后两个探针记录到的 `Ez` 电场随时间变化结果。蓝线和红线分别对应两个探针位置，输出数据来自 `fdtd_probes_results.csv`。
+上图是当前示例运行后两个探针记录到的 `Ez` 电场随时间变化结果。蓝线和红线分别对应两个探针位置，图像由导出的 `fdtd_probes_results.csv` 生成。
 
 ## 当前能力
 
@@ -24,6 +24,8 @@
 FDTD_1D_OOP_Solver/
 ├── assets/
 │   └── fdtd_probe_trace.svg
+├── scripts/
+│   └── plot_fdtd_csv.py
 ├── include/
 │   ├── Boundary.h
 │   ├── BraggGrating.h
@@ -105,6 +107,18 @@ CSV 列含义：
 | `Probe1_Ez` | 第一个探针记录的电场 `Ez` |
 | `Probe2_Ez` | 第二个探针记录的电场 `Ez` |
 
+运行仿真后，可以把导出的 CSV 重新画成 README 中的 SVG 图：
+
+```powershell
+python .\scripts\plot_fdtd_csv.py --csv .\fdtd_probes_results.csv --out .\assets\fdtd_probe_trace.svg
+```
+
+脚本只使用 Python 标准库，不需要安装 `matplotlib`。默认每 20 行取一个点来保持 SVG 文件较小；如果想画得更密，可以降低 `--stride`：
+
+```powershell
+python .\scripts\plot_fdtd_csv.py --stride 5
+```
+
 当前 `src/main.cpp` 的默认设置：
 
 | 参数 | 当前值 |
@@ -144,4 +158,4 @@ CSV 列含义：
 2. 把探针扩展成可配置的多探针列表。
 3. 增加命令行参数或 JSON/TOML 配置文件，避免修改源码才能改变仿真。
 4. 增加基础测试：参数校验、Bragg 材料分布、PML 边界写入、CSV 输出行数。
-5. 增加结果后处理脚本，自动从 CSV 生成图像和简单指标。
+5. 在 CSV 绘图脚本中增加频谱、峰值、到达时间等简单指标。

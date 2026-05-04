@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
 <title id="title">1D FDTD probe electric-field trace</title>
-<desc id="desc">Electric field recorded by two probes over 50000 FDTD time steps.</desc>
+<desc id="desc">Electric field recorded by two probes over FDTD time steps.</desc>
 <style>
   .bg { fill: #fbfbf8; }
   .axis { stroke: #252525; stroke-width: 1.4; }
@@ -12,7 +12,7 @@
   .probe2 { fill: none; stroke: #c6472c; stroke-width: 2.2; }
   .legend { fill: #333; font: 14px Arial, sans-serif; }
 </style>
-<rect class="bg" x="0" y="0" width="960" height="420" rx="0"/>
+<rect class="bg" x="0" y="0" width="960" height="420"/>
 <text x="76" y="24" class="title">Fabry-Perot cavity response: probe Ez vs. time</text>
 <line x1="76.0" y1="38" x2="76.0" y2="362" class="grid"/><line x1="247.2" y1="38" x2="247.2" y2="362" class="grid"/><line x1="418.4" y1="38" x2="418.4" y2="362" class="grid"/><line x1="589.6" y1="38" x2="589.6" y2="362" class="grid"/><line x1="760.8" y1="38" x2="760.8" y2="362" class="grid"/><line x1="932.0" y1="38" x2="932.0" y2="362" class="grid"/><line x1="76" y1="38.0" x2="932" y2="38.0" class="grid"/><line x1="76" y1="119.0" x2="932" y2="119.0" class="grid"/><line x1="76" y1="200.0" x2="932" y2="200.0" class="grid"/><line x1="76" y1="281.0" x2="932" y2="281.0" class="grid"/><line x1="76" y1="362.0" x2="932" y2="362.0" class="grid"/>
 <line x1="76" y1="38" x2="76" y2="362" class="axis"/>
